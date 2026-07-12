@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+
+<html class="light" lang="th"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>StaySerene Dashboard - Luminous Management</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#d3c3c5",
+                        "on-tertiary-fixed-variant": "#4a4739",
+                        "surface-container": "#efeded",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#e7bbc6",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-container": "#e2ddcb",
+                        "inverse-primary": "#e7bbc6",
+                        "primary-fixed": "#ffd9e2",
+                        "outline": "#817476",
+                        "on-surface-variant": "#4f4446",
+                        "surface-tint": "#78555e",
+                        "primary": "#78555e",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#646152",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e4e2e2",
+                        "tertiary-fixed-dim": "#ccc6b5",
+                        "on-error-container": "#93000a",
+                        "secondary": "#516161",
+                        "on-secondary-fixed": "#0e1e1e",
+                        "secondary-fixed": "#d4e6e5",
+                        "secondary-fixed-dim": "#b8cac9",
+                        "surface-dim": "#dbd9d9",
+                        "on-primary-fixed-variant": "#5e3e47",
+                        "on-background": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "background": "#fbf9f8",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#7a5761",
+                        "inverse-surface": "#303030",
+                        "surface": "#fbf9f8",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffd1dc",
+                        "on-tertiary-fixed": "#1e1c11",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#2d141c",
+                        "surface-container-high": "#eae8e7",
+                        "tertiary-fixed": "#e8e2d0",
+                        "on-secondary-container": "#576867",
+                        "secondary-container": "#d4e6e5",
+                        "surface-bright": "#fbf9f8",
+                        "on-secondary-fixed-variant": "#3a4a49",
+                        "tertiary": "#625f50"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "margin-desktop": "64px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #fbf9f8;
+        }
+        .soft-card {
+            background-color: #ffffff;
+            border: 1px solid #efeded;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+        .soft-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+        }
+        .cute-badge {
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .modal-backdrop {
+            background-color: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(4px);
+        }
+        /* Toast Notification Styling */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: #ffffff;
+            color: #1b1c1c;
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-left: 4px solid #78555e;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease forwards;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast.fade-out {
+            animation: fadeOut 0.3s ease forwards;
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-10px); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen pb-24 lg:pb-0" style="overflow: auto;">
+<!-- Toast Container -->
+<div id="toast-container"></div>
+<!-- TopAppBar Shared Component -->
+<header class="bg-background dark:bg-background w-full top-0 sticky z-50 transition-colors">
+<div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop py-base w-full max-w-[1280px] mx-auto">
+<div class="flex items-center gap-3">
+<img alt="StaySerene Logo" class="w-8 h-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSoAhXGuJyhYPfkkrQdL1ghUkHyv_oN65o8dCb8DT2sEUQzXA-8iv0XeeleRcCElUe5KamGlyW6Lq4q68-NaoVaENcuHO7f6Z3edbmvECphAnXkblpOJ1cP8DuhomjaL8sqORPk3K2IuOe_Il7L7Jprm3DHKq85z7AWh7a92DdX5XXs4_qnNV6gVYiiPI3Rqjcf4D4idPoPtFG9ZMJkcGlsalfMaO0bUDOmlQgLUiz9RWp8soP4myX9uiGrWeUX3uncE610JjnqNk"/><h1 class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim tracking-tight">StaySerene</h1>
+</div>
+<div class="flex items-center gap-2"><div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container flex-shrink-0"><img alt="Property Manager Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmhDMotVKuBrX2jNhUeFIZYGZ7LUYiWlGedE_1FvW38-gNmzcpXiflI9yq-yJzl_9N8Tf_Lj5Lec3NZLLxYpdJ4fDcTzqqA2b6dkmwpgqKkL-gZTiwYSXaxCY4QDJyU3enJaw0qIhNSwlH2ZJVWcd-rBK5grlhLSc0B33gg-sok7ESY7u2sGNdIj5p3QapGcK6xV3lYQNQ5AjHp9U_NaTou1spvs4w1ZPOVEoo5lvBn_pNvO4cITVhTNcIJBcojMiMrg71EDPjhsg"/></div>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 duration-150 p-2">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-primary dark:text-primary-fixed-dim hover:opacity-80 transition-opacity active:scale-95 duration-150 p-2">
+<span class="material-symbols-outlined">logout</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop flex flex-col gap-lg pt-4"><section class="relative w-full overflow-hidden rounded-2xl shadow-sm group h-[300px] md:h-[450px]"><div class="flex h-full w-[300%] animate-[slide_15s_infinite] transition-transform duration-700 ease-in-out"><div class="w-1/3 h-full relative"><img alt="Modern minimalist house exterior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBkFDup1LIve-qsEjZpn6B_S_9sK3WZi2wHvFRoQf3nQgG9zoXU97sE68VV26VyBRsFnYv6u1YdhhMDtCQxamLEfxjYT6BsFmi5qKK3LIxEr037toYR3-vF_nYawnTwrsKR5Yv1Zzyyt32YNQAyGwCRcls5k9hF6DzmZ14ToPPfga7N0wngywWJTqKbZ9QBwXs92TjOzLL-M0DvnLhULg3H6C5TIrLXfOF3QFMHJxRJpO1LHm1eewc-6-FH4tn2tShaH8hdjDtMC5g"/><div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div></div><div class="w-1/3 h-full relative"><img alt="Elegant minimalist lobby" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBZ25mz0PXRgKsgt3g5B81r4V2RrNJfZq-PxYdCkEMAz55_EXUopkr5R1_jyHNhVDya926hqMCe0-MSQj7nT4862SoDZbTg6xBRbAVh6SJGOogSj-PUuhE3Q5Mmzh7s1Qy_dIzrzVSWj-F7cJ9wEBu6bsXVFq0T4KI6lx0Ev4CYaDfR8m1rpAd5S79cakxvHmVUVnWTapb-bjaTvI0_IenyNOJTJRpXG3duMG5yKIkQNIljN6B4W65z3iADk7NbfxdC3BVEE7gXUU"/><div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div></div><div class="w-1/3 h-full relative"><img alt="Cozy Scandinavian hotel room" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqeeoeUFS7xZ67xRMfJJ7A_YZXTWWZI_0WZ2OaSMXYQPaUjpFwugX6XASvktMi4s4GsTdttI_su2WlrLnKD6A8LnNnhiaw3V6i5Qm2A6hFifCp4InTxSWVyS41SS0vUkOm80xdzpa-rFU5OOYyeO7KJkB9ErQ13pyOhGf10qKrqYLDlVEHcxFfs8f0k8cK2n-kJtZcncXv7hXUCpk-yj5RIH9celQLs5nT4AW22kKC04-Kk8QbyjloMMC7LaHOvaOFu4QVWyvKOX0"/><div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent"></div></div></div><div class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10"><div class="w-2 h-2 rounded-full bg-white/80 shadow-sm"></div><div class="w-2 h-2 rounded-full bg-white/40 shadow-sm"></div><div class="w-2 h-2 rounded-full bg-white/40 shadow-sm"></div></div><style>@keyframes slide { 0%, 28% { transform: translateX(0); } 33%, 61% { transform: translateX(-33.33%); } 66%, 95% { transform: translateX(-66.66%); } 100% { transform: translateX(0); } }</style></section>
+<!-- Welcome Section -->
+<section class="flex flex-row items-center justify-between gap-1 px-2"><div class="flex flex-col gap-1"><h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg text-on-surface">สวัสดีตอนเช้า, คุณผู้จัดการ</h2><p class="text-body-md font-body-md text-on-surface-variant">นี่คือภาพรวมความเคลื่อนไหวของที่พักคุณในวันนี้ ✨</p></div><a class="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary-container text-on-primary-container font-label-md hover:opacity-90 transition-all active:scale-95 shadow-sm" href="#"><span class="material-symbols-outlined text-[20px]">home_work</span><span>รายการบ้านพัก</span></a></section>
+<!-- Metric Cards Grid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-md">
+<!-- Card 1: Total Bookings -->
+<div class="soft-card p-6 flex flex-col gap-3 cursor-pointer group" id="bookings-card-trigger">
+<div class="flex justify-between items-start">
+<div class="bg-primary-container/30 p-2.5 rounded-xl text-primary group-hover:bg-primary-container/50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">book_online</span>
+</div>
+<span class="text-primary text-label-sm font-label-sm">+12%</span>
+</div>
+<div>
+<p class="text-secondary text-label-md font-label-md">การจองทั้งหมด</p>
+<h3 class="text-headline-lg font-headline-lg text-primary">148</h3>
+</div>
+</div>
+<!-- Card 2: In-Progress (Check-in) -->
+<div class="soft-card p-6 flex flex-col gap-3 cursor-pointer group" id="checkin-card-trigger">
+<div class="flex justify-between items-start">
+<div class="bg-secondary-container/30 p-2.5 rounded-xl text-secondary group-hover:bg-secondary-container/50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">group</span>
+</div>
+<span class="text-on-surface-variant text-label-sm font-label-sm">เต็ม 85%</span>
+</div>
+<div>
+<p class="text-secondary text-label-md font-label-md">กำลังเข้าพัก</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">32</h3>
+</div>
+</div>
+<!-- Card 3: Cleaning -->
+<div class="soft-card p-6 flex flex-col gap-3 cursor-pointer group" id="cleaning-card-trigger">
+<div class="flex justify-between items-start">
+<div class="bg-error-container/30 p-2.5 rounded-xl text-error group-hover:bg-error-container/50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cleaning_services</span>
+</div>
+<span class="text-error text-label-sm font-label-sm">ด่วน 2</span>
+</div>
+<div>
+<p class="text-secondary text-label-md font-label-md">รอทำความสะอาด</p>
+<h3 class="text-headline-lg font-headline-lg text-error">5</h3>
+</div>
+</div>
+<!-- Card 4: Maintenance -->
+<div class="soft-card p-6 flex flex-col gap-3 cursor-pointer group" id="maintenance-card-trigger">
+<div class="flex justify-between items-start">
+<div class="bg-tertiary-container/30 p-2.5 rounded-xl text-tertiary group-hover:bg-tertiary-container/50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">build</span>
+</div>
+<span class="text-on-tertiary-container text-label-sm font-label-sm">รอดำเนินการ</span>
+</div>
+<div>
+<p class="text-secondary text-label-md font-label-md">การซ่อมบำรุง</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">3</h3>
+</div>
+</div>
+<!-- Card 5: Available Rooms -->
+<div class="soft-card p-6 flex flex-col gap-3 cursor-pointer group" id="available-card-trigger">
+<div class="flex justify-between items-start">
+<div class="bg-secondary-container/30 p-2.5 rounded-xl text-secondary group-hover:bg-secondary-container/50 transition-colors">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">meeting_room</span>
+</div>
+<span class="text-secondary text-label-sm font-label-sm">พร้อมใช้งาน</span>
+</div>
+<div>
+<p class="text-secondary text-label-md font-label-md">ห้องว่าง</p>
+<h3 class="text-headline-lg font-headline-lg text-on-surface">12</h3>
+</div>
+</div>
+</section>
+<!-- Main Content Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-lg">
+<!-- Booking List -->
+<section class="lg:col-span-8 flex flex-col gap-4">
+<div class="flex justify-between items-center px-2">
+<h3 class="text-headline-md font-headline-md text-on-surface">รายการจองล่าสุด</h3>
+<button class="text-primary text-label-md font-label-md hover:underline decoration-2">ดูทั้งหมด</button>
+</div>
+<div class="soft-card overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left" id="recent-bookings-table">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="p-4 text-label-sm font-label-sm text-secondary uppercase tracking-wide">ห้องพัก</th>
+<th class="p-4 text-label-sm font-label-sm text-secondary uppercase tracking-wide">ประเภท</th>
+<th class="p-4 text-label-sm font-label-sm text-secondary uppercase tracking-wide">สถานะ</th>
+<th class="p-4 text-label-sm font-label-sm text-secondary uppercase tracking-wide text-right">จัดการ</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30" id="bookings-table-body">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container flex-shrink-0">
+<img alt="Room thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWLmhRSt-2vbbZjF4lRfMzxJHPvMjCf0exMNTxGvXCZA7-sPRGxlvYJ9bohNuWZ1pVTA38lMDRygwYVfMeDSJ_wIROiKdKWWgY5cB3gEXGV43lEI_H8tG9JjqNwMSxUhOXlVTL77PNC5Ldr49OPEcbbjN7hBx6Xb0vBgezegVo8MCNr_IqHmoAbO9n9s6XY-otNQW5NRmATd1M2ErQ3PemWizwHPEdKhjnxGqIe8PhR1w1aHzVq3baeZjJcBQmMJyivLv_jsocNIs"/>
+</div>
+<span class="font-bold text-on-surface">A-102</span>
+</div>
+</td>
+<td class="p-4 text-body-sm font-body-sm text-on-surface-variant">Deluxe Suite</td>
+<td class="p-4">
+<span class="cute-badge bg-primary-container text-on-primary-container">ยืนยันแล้ว</span>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="p-2 text-primary hover:bg-primary-container/30 rounded-full transition-all"><span class="material-symbols-outlined">check_circle</span></button>
+<button class="p-2 text-error hover:bg-error-container/30 rounded-full transition-all"><span class="material-symbols-outlined">cancel</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-lowest transition-colors">
+<td class="p-4">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container flex-shrink-0">
+<img alt="Room thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2D1jzlWCTS4-Rv__nd11TSNAT5Z3lS96R6Dd5d5w0-hsFDPNBYODCehu5ySK2PVJQUhY_MjI7Ql3DLO9bV0tfLUkGqcTyLH6jU6r9hQsLgTmKD8W21fqbsWLtX2MXpEs5wmHKty97OoT2xpO2lGlFsjUpjRecQaOiQ_TGRPpc3un3SwQpWAlUkVw2MbdrMTch6qnO96G1u2mC4NAqO6yf_CucXErcdC5XfrjwGf4Ht0PV_73Fzx-YvvussG_eDi2jQm-Rn0yyDHU"/>
+</div>
+<span class="font-bold text-on-surface">B-205</span>
+</div>
+</td>
+<td class="p-4 text-body-sm font-body-sm text-on-surface-variant">Studio Loft</td>
+<td class="p-4">
+<span class="cute-badge bg-tertiary-container text-on-tertiary-container">รอดำเนินการ</span>
+</td>
+<td class="p-4 text-right">
+<div class="flex justify-end gap-2">
+<button class="px-4 py-1.5 bg-primary text-white text-label-sm font-label-md rounded-full hover:opacity-90 transition-opacity">อนุมัติ</button>
+<button class="px-4 py-1.5 border border-error text-error text-label-sm font-label-md rounded-full hover:bg-error-container/30 transition-colors">ยกเลิก</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- Quick Booking Form -->
+<aside class="lg:col-span-4 flex flex-col gap-4">
+<h3 class="text-headline-md font-headline-md text-on-surface px-2">จองแบบรวดเร็ว</h3>
+<div class="soft-card p-6">
+<form class="flex flex-col gap-4" id="quick-booking-form">
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">ชื่อ-นามสกุล ผู้เข้าพัก</label>
+<input class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all placeholder:text-on-surface-variant/40" id="form-guest-name" placeholder="ระบุชื่อผู้จอง" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">วันที่เช็คอิน</label>
+<input class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none transition-all" id="form-checkin-date" required="" type="date"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">เวลา</label>
+<input class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none transition-all" id="form-checkin-time" required="" type="time"/>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">ประเภทห้องพัก</label>
+<select class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none transition-all appearance-none" id="form-room-type">
+<option>Deluxe Suite</option>
+<option>Studio Loft</option>
+<option>Ocean View</option>
+<option>Family Suite</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">หมายเหตุ</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none transition-all resize-none" id="form-note" placeholder="ระบุความต้องการพิเศษ..." rows="2"></textarea>
+</div>
+<button class="mt-2 w-full bg-primary text-white font-label-md py-3.5 rounded-xl hover:opacity-90 active:scale-[0.98] transition-all shadow-sm shadow-primary/20" id="create-booking-btn" type="submit">
+                            สร้างการจองใหม่
+                        </button>
+</form>
+</div>
+<div class="relative h-28 rounded-2xl overflow-hidden bg-primary-container/20 border border-primary/10 flex items-center justify-center p-4 text-center">
+<div>
+<p class="text-primary font-bold text-body-md">ระบบจัดการที่ชาญฉลาด ✨</p>
+<p class="text-label-sm text-secondary">เพื่อความสงบในการทำงานของคุณ</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- BottomNavBar Shared Component -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center py-sm bg-surface-container shadow-[0_-4px_20px_rgba(0,0,0,0.04)] z-50 lg:hidden px-2">
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-sm py-xs active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button><button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">home_work</span>
+<span class="font-label-sm text-label-sm">รายการบ้านพัก</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</button><button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform"><span class="material-symbols-outlined">payments</span><span class="font-label-sm text-label-sm">Revenue</span></button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">cleaning_services</span>
+<span class="font-label-sm text-label-sm">Cleaning</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary active:scale-90 transition-transform">
+<span class="material-symbols-outlined">construction</span>
+<span class="font-label-sm text-label-sm">Tools</span>
+</button>
+</nav>
+<!-- Desktop Footer -->
+<footer class="hidden lg:flex w-full py-12 px-margin-desktop justify-between items-center border-t border-outline-variant bg-surface-container-low mt-12">
+<div class="text-on-surface font-bold text-label-md">StaySerene Systems</div>
+<div class="flex gap-8">
+<a class="text-on-secondary-fixed-variant text-label-sm font-label-sm hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">สถานที่ตั้ง</a>
+<a class="text-on-secondary-fixed-variant text-label-sm font-label-sm hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">เวลาทำการ</a>
+<a class="text-on-secondary-fixed-variant text-label-sm font-label-sm hover:text-primary transition-colors underline-offset-4 hover:underline" href="#">ติดต่อฝ่ายสนับสนุน</a>
+</div>
+<div class="text-body-sm font-body-sm text-on-secondary-fixed-variant">© 2024 StaySerene Systems</div>
+</footer>
+<!-- MODALS SECTION -->
+<!-- 1. Maintenance Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop hidden" id="maintenance-modal">
+<div class="soft-card w-full max-w-lg p-6 flex flex-col gap-6 animate-in fade-in zoom-in duration-200 max-h-[90vh] overflow-y-auto">
+<div class="flex justify-between items-center sticky top-0 bg-white pb-2 z-10">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">engineering</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">จัดการรายการซ่อมบำรุง</h3>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" onclick="closeModal('maintenance-modal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Summary Section -->
+<div class="flex flex-col gap-3"><div class="bg-tertiary-container/30 p-4 rounded-2xl flex items-center gap-4 border border-tertiary-container/50 mb-2"><div class="bg-tertiary-container/60 p-3 rounded-full text-tertiary"><span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">engineering</span></div><div><p class="text-label-sm text-secondary">รายการซ่อมทั้งหมด</p><h4 class="text-headline-md font-headline-md text-tertiary">3 รายการ</h4></div></div>
+<h4 class="text-label-md font-label-md text-secondary px-1">รายการปัจจุบัน</h4>
+<div class="p-4 bg-surface-container-low rounded-2xl flex flex-col gap-1 border border-outline-variant/30">
+<div class="flex justify-between items-center">
+<span class="font-bold text-on-surface">ห้อง C-204</span>
+<span class="cute-badge bg-error-container text-error">เร่งด่วน</span>
+</div>
+<p class="text-body-md text-on-surface-variant">เครื่องปรับอากาศมีเสียงดังและไม่เย็น</p>
+<p class="text-label-sm text-secondary">ประเภท: Deluxe Suite | แจ้งเมื่อ: 10:30 น.</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-2xl flex flex-col gap-1 border border-outline-variant/30">
+<div class="flex justify-between items-center">
+<span class="font-bold text-on-surface">ห้อง A-105</span>
+<span class="cute-badge bg-tertiary-container text-tertiary">รอดำเนินการ</span>
+</div>
+<p class="text-body-md text-on-surface-variant">หลอดไฟห้องน้ำขาด 1 ดวง</p>
+<p class="text-label-sm text-secondary">ประเภท: Studio Loft | แจ้งเมื่อ: 09:15 น.</p>
+</div>
+</div>
+<!-- Form Section -->
+<div class="border-t border-outline-variant/30 pt-4">
+<h4 class="text-label-md font-label-md text-secondary mb-3 px-1">เพิ่มรายการใหม่</h4>
+<form class="flex flex-col gap-4">
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">เลขห้อง</label>
+<input class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none transition-all" placeholder="เช่น A-101" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">ประเภทห้อง</label>
+<select class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none appearance-none">
+<option>Deluxe Suite</option>
+<option>Studio Loft</option>
+<option>Ocean View</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">รายการที่ต้องซ่อม</label>
+<textarea class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none transition-all resize-none" placeholder="ระบุรายละเอียดความเสียหาย..." rows="2"></textarea>
+</div>
+<button class="w-full bg-primary text-white font-label-md py-3.5 rounded-xl hover:opacity-90 active:scale-[0.98] transition-all" type="button">บันทึกรายการซ่อม</button>
+</form>
+</div>
+</div>
+</div>
+<!-- 2. Cleaning Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop hidden" id="cleaning-modal">
+<div class="soft-card w-full max-w-md p-6 flex flex-col gap-6 animate-in fade-in zoom-in duration-200 max-h-[90vh] overflow-y-auto">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-error">cleaning_services</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">รายการรอทำความสะอาด</h3>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" onclick="closeModal('cleaning-modal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="bg-primary-container/10 p-4 rounded-2xl flex items-center gap-4 border border-primary-container/30">
+<div class="bg-primary-container/40 p-3 rounded-full text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">cleaning_services</span>
+</div>
+<div>
+<p class="text-label-sm text-secondary">ห้องที่ต้องทำความสะอาดทั้งหมด</p>
+<h4 class="text-headline-md font-headline-md text-primary">5 ห้อง</h4>
+</div>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<h4 class="text-label-md font-label-md text-secondary px-1">รายการกำลังดำเนินการ</h4>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center p-4 bg-primary-container/20 rounded-xl border border-primary/10">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-body-lg">A-101</span>
+<span class="text-label-sm text-secondary">Standard Clean</span>
+</div>
+<span class="cute-badge bg-primary-container text-on-primary-container">กำลังดำเนินการ</span>
+</div>
+<div class="flex justify-between items-center p-4 bg-surface-container rounded-xl">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface text-body-lg">B-205</span>
+<span class="text-label-sm text-secondary">Deep Clean</span>
+</div>
+<span class="cute-badge bg-tertiary-container text-on-tertiary-container">รอดำเนินการ</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 pt-4">
+<h4 class="text-label-md font-label-md text-secondary mb-3 px-1">เพิ่มรายการทำความสะอาด</h4>
+<form class="flex flex-col gap-4">
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">เลขห้อง</label>
+<input class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none" placeholder="ระบุเลขห้อง" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-label-sm font-label-md text-secondary ml-1">ประเภทการทำความสะอาด</label>
+<select class="w-full px-4 py-2.5 rounded-xl border border-outline-variant bg-surface-container-low focus:border-primary outline-none appearance-none">
+<option>ทำความสะอาดทั่วไป (Standard)</option>
+<option>ทำความสะอาดล้ำลึก (Deep Clean)</option>
+<option>เปลี่ยนผ้าปูที่นอนเท่านั้น</option>
+</select>
+</div>
+<button class="w-full bg-primary text-white font-label-md py-3.5 rounded-xl active:scale-[0.98] transition-all" type="button">บันทึกรายการ</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Available Rooms Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop hidden" id="available-modal">
+<div class="soft-card w-full max-w-md p-6 flex flex-col gap-6 animate-in fade-in zoom-in duration-200">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">meeting_room</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">ห้องว่างพร้อมใช้งาน</h3>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" onclick="closeModal('available-modal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center px-2">
+<span class="text-label-md font-label-md text-secondary">Deluxe Suite</span>
+<span class="text-label-md font-bold text-primary">4 ห้อง</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">A-102</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">A-108</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">C-301</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">C-305</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center px-2">
+<span class="text-label-md font-label-md text-secondary">Studio Loft</span>
+<span class="text-label-md font-bold text-primary">6 ห้อง</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">B-201</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">B-202</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">B-205</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">B-210</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">D-401</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">D-402</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center px-2">
+<span class="text-label-md font-label-md text-secondary">Ocean View</span>
+<span class="text-label-md font-bold text-primary">2 ห้อง</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">S-001</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface rounded-lg text-label-sm border border-outline-variant/30">S-002</span>
+</div>
+</div>
+</div>
+<button class="w-full border border-primary text-primary font-label-md py-3 rounded-xl hover:bg-primary-container/20 transition-all" onclick="closeModal('available-modal')">ปิด</button>
+</div>
+</div>
+<!-- 4. Total Bookings Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop hidden" id="bookings-modal">
+<div class="soft-card w-full max-w-xl p-6 flex flex-col gap-6 animate-in fade-in zoom-in duration-200 max-h-[90vh]">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">receipt_long</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">รายละเอียดการจองปัจจุบัน</h3>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" onclick="closeModal('bookings-modal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-3 overflow-y-auto pr-2">
+<div class="p-4 bg-surface-container-low rounded-2xl flex flex-col gap-3 border border-outline-variant/30">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-on-surface text-body-lg">คุณ สมชาย ใจดี</p>
+<p class="text-label-sm text-secondary">ห้อง A-102 | Deluxe Suite</p>
+</div>
+<span class="cute-badge bg-green-100 text-green-700">Fully Paid</span>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">ยอดรวม: ฿3,500</span>
+<span class="text-secondary">ไม่มีค้างชำระ</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-2xl flex flex-col gap-3 border border-outline-variant/30">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-on-surface text-body-lg">คุณ วรรณพร รักสงบ</p>
+<p class="text-label-sm text-secondary">ห้อง B-205 | Studio Loft</p>
+</div>
+<span class="cute-badge bg-blue-100 text-blue-700">Deposit Paid</span>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">มัดจำแล้ว: ฿1,000</span>
+<span class="text-error font-bold">คงเหลือ: ฿1,500</span>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-2xl flex flex-col gap-3 border border-outline-variant/30">
+<div class="flex justify-between items-start">
+<div>
+<p class="font-bold text-on-surface text-body-lg">Mr. James Smith</p>
+<p class="text-label-sm text-secondary">ห้อง S-001 | Ocean View</p>
+</div>
+<span class="cute-badge bg-orange-100 text-orange-700">Balance Due</span>
+</div>
+<div class="flex justify-between items-center text-label-sm">
+<span class="text-on-surface-variant">ชำระแล้ว: ฿0</span>
+<span class="text-error font-bold">คงเหลือ: ฿5,200</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-primary text-white font-label-md py-3.5 rounded-xl" onclick="closeModal('bookings-modal')">เสร็จสิ้น</button>
+</div>
+</div>
+<!-- 5. Check-in Modal -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-4 modal-backdrop hidden" id="checkin-modal">
+<div class="soft-card w-full max-w-lg p-6 flex flex-col gap-6 animate-in fade-in zoom-in duration-200">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">hotel</span>
+<h3 class="text-headline-md font-headline-md text-on-surface">แขกที่กำลังเข้าพัก</h3>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors" onclick="closeModal('checkin-modal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-label-sm text-secondary border-b border-outline-variant/30">
+<th class="pb-2 font-semibold">ห้อง/ชื่อ</th>
+<th class="pb-2 font-semibold">เช็คอิน</th>
+<th class="pb-2 font-semibold">เช็คเอาท์ (กำหนด)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/20">
+<tr>
+<td class="py-3">
+<p class="font-bold text-on-surface">A-201</p>
+<p class="text-label-sm text-secondary">คุณ สมศรี</p>
+</td>
+<td class="py-3 text-body-sm">22 พ.ค. | 14:15</td>
+<td class="py-3 text-body-sm text-primary font-semibold">24 พ.ค. | 12:00</td>
+</tr>
+<tr>
+<td class="py-3">
+<p class="font-bold text-on-surface">B-105</p>
+<p class="text-label-sm text-secondary">คุณ อาร์ท</p>
+</td>
+<td class="py-3 text-body-sm">21 พ.ค. | 15:00</td>
+<td class="py-3 text-body-sm text-primary font-semibold">วันนี้ | 12:00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<button class="w-full bg-primary text-white font-label-md py-3.5 rounded-xl" onclick="closeModal('checkin-modal')">ปิด</button>
+</div>
+</div>
+<script>
+        // Modal management
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Card Click Handlers
+        document.getElementById('bookings-card-trigger').addEventListener('click', () => openModal('bookings-modal'));
+        document.getElementById('checkin-card-trigger').addEventListener('click', () => openModal('checkin-modal'));
+        document.getElementById('cleaning-card-trigger').addEventListener('click', () => openModal('cleaning-modal'));
+        document.getElementById('maintenance-card-trigger').addEventListener('click', () => openModal('maintenance-modal'));
+        document.getElementById('available-card-trigger').addEventListener('click', () => openModal('available-modal'));
+
+        // Close on backdrop click
+        document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+            backdrop.addEventListener('click', (e) => {
+                if (e.target === backdrop) {
+                    closeModal(backdrop.id);
+                }
+            });
+        });
+
+        // Micro-interactions for buttons
+        function applyButtonInteractions() {
+            document.querySelectorAll('button').forEach(button => {
+                button.addEventListener('mousedown', () => {
+                    button.classList.add('scale-95');
+                });
+                button.addEventListener('mouseup', () => {
+                    button.classList.remove('scale-95');
+                });
+                button.addEventListener('mouseleave', () => {
+                    button.classList.remove('scale-95');
+                });
+            });
+        }
+        applyButtonInteractions();
+
+        // Toast Notification Function
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <span class="material-symbols-outlined text-primary">check_circle</span>
+                <span class="text-label-md font-label-md">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('fade-out');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // Quick Booking Logic
+        const quickBookingForm = document.getElementById('quick-booking-form');
+        const bookingsTableBody = document.getElementById('bookings-table-body');
+
+        quickBookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 1. Extract values
+            const name = document.getElementById('form-guest-name').value;
+            const date = document.getElementById('form-checkin-date').value;
+            const time = document.getElementById('form-checkin-time').value;
+            const roomType = document.getElementById('form-room-type').value;
+            const note = document.getElementById('form-note').value;
+
+            // 2. Create new row
+            const newRow = document.createElement('tr');
+            newRow.className = 'hover:bg-surface-container-lowest transition-colors animate-pulse';
+            
+            // Generate a default room number
+            const defaultRoom = "C-301";
+            // Use a default property image
+            const defaultImg = "https://lh3.googleusercontent.com/aida-public/AB6AXuC2D1jzlWCTS4-Rv__nd11TSNAT5Z3lS96R6Dd5d5w0-hsFDPNBYODCehu5ySK2PVJQUhY_MjI7Ql3DLO9bV0tfLUkGqcTyLH6jU6r9hQsLgTmKD8W21fqbsWLtX2MXpEs5wmHKty97OoT2xpO2lGlFsjUpjRecQaOiQ_TGRPpc3un3SwQpWAlUkVw2MbdrMTch6qnO96G1u2mC4NAqO6yf_CucXErcdC5XfrjwGf4Ht0PV_73Fzx-YvvussG_eDi2jQm-Rn0yyDHU";
+
+            newRow.innerHTML = `
+                <td class="p-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-xl overflow-hidden bg-surface-container flex-shrink-0">
+                            <img alt="Room thumbnail" class="w-full h-full object-cover" src="${defaultImg}"/>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-on-surface">${defaultRoom}</span>
+                            <span class="text-[10px] text-secondary font-medium uppercase tracking-tighter">${name}</span>
+                        </div>
+                    </div>
+                </td>
+                <td class="p-4 text-body-sm font-body-sm text-on-surface-variant">${roomType}</td>
+                <td class="p-4">
+                    <span class="cute-badge bg-tertiary-container text-on-tertiary-container">รออนุมัติ</span>
+                </td>
+                <td class="p-4 text-right">
+                    <div class="flex justify-end gap-2">
+                        <button class="px-4 py-1.5 bg-primary text-white text-label-sm font-label-md rounded-full hover:opacity-90 transition-opacity">อนุมัติ</button>
+                        <button class="p-2 text-error hover:bg-error-container/30 rounded-full transition-all"><span class="material-symbols-outlined">cancel</span></button>
+                    </div>
+                </td>
+            `;
+
+            // Prepend new row to table
+            bookingsTableBody.prepend(newRow);
+
+            // Remove pulse animation after a bit
+            setTimeout(() => {
+                newRow.classList.remove('animate-pulse');
+            }, 1000);
+
+            // 3. Feedback: Toast
+            showToast("บันทึกการจองเรียบร้อยแล้ว");
+
+            // 4. Clear form
+            quickBookingForm.reset();
+            
+            // Re-apply button listeners for new buttons
+            applyButtonInteractions();
+        });
+    </script>
+</body></html>

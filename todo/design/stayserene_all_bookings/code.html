@@ -1,0 +1,440 @@
+<!DOCTYPE html><html class="light" lang="th"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>StaySerene - รายการจองทั้งหมด</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Mitr:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Mitr', sans-serif;
+            background-color: #fbf9f8;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .cute-shadow {
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-primary": "#e7bbc6",
+                    "primary-fixed": "#ffd9e2",
+                    "secondary-container": "#d4e6e5",
+                    "secondary-fixed-dim": "#b8cac9",
+                    "on-primary-fixed": "#2d141c",
+                    "tertiary": "#625f50",
+                    "on-secondary-fixed-variant": "#3a4a49",
+                    "surface-container-low": "#f5f3f3",
+                    "surface": "#fbf9f8",
+                    "on-tertiary-fixed-variant": "#4a4739",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#e8e2d0",
+                    "primary-container": "#ffd1dc",
+                    "on-secondary-fixed": "#0e1e1e",
+                    "outline": "#817476",
+                    "error-container": "#ffdad6",
+                    "surface-container-high": "#eae8e7",
+                    "outline-variant": "#d3c3c5",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-tertiary-fixed": "#1e1c11",
+                    "primary": "#78555e",
+                    "on-primary-container": "#7a5761",
+                    "surface-container-highest": "#e4e2e2",
+                    "surface-variant": "#e4e2e2",
+                    "on-error-container": "#93000a",
+                    "on-primary-fixed-variant": "#5e3e47",
+                    "on-surface-variant": "#4f4446",
+                    "surface-tint": "#78555e",
+                    "secondary-fixed": "#d4e6e5",
+                    "on-secondary-container": "#576867",
+                    "on-tertiary-container": "#646152",
+                    "on-primary": "#ffffff",
+                    "tertiary-container": "#e2ddcb",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ccc6b5",
+                    "surface-dim": "#dbd9d9",
+                    "secondary": "#516161",
+                    "background": "#fbf9f8",
+                    "on-background": "#1b1c1c",
+                    "surface-container": "#efeded",
+                    "primary-fixed-dim": "#e7bbc6",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f2f0f0",
+                    "surface-bright": "#fbf9f8",
+                    "on-surface": "#1b1c1c",
+                    "inverse-surface": "#303030"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "gutter": "24px",
+                    "base": "8px",
+                    "md": "24px",
+                    "margin-mobile": "16px",
+                    "xl": "80px",
+                    "xs": "4px",
+                    "lg": "48px",
+                    "sm": "12px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans", "Mitr"],
+                    "headline-md": ["Plus Jakarta Sans", "Mitr"],
+                    "label-md": ["Plus Jakarta Sans", "Mitr"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans", "Mitr"],
+                    "body-lg": ["Plus Jakarta Sans", "Mitr"],
+                    "label-sm": ["Plus Jakarta Sans", "Mitr"],
+                    "headline-lg": ["Plus Jakarta Sans", "Mitr"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface mb-24 md:mb-0">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim shadow-[0_20px_40px_rgba(0,0,0,0.04)] w-full top-0 sticky z-50 transition-all">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed-dim" style="font-variation-settings: &quot;FILL&quot; 1;">spa</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed-dim">StaySerene</h1>
+</div>
+<!-- Desktop Nav Items -->
+<nav class="hidden md:flex items-center gap-8">
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Properties</a>
+<a class="font-label-md text-label-md text-primary font-bold transition-colors px-3 py-2 rounded-lg" href="#">Bookings</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Cleaning</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border-2 border-white shadow-sm">
+<img class="w-full h-full object-cover" data-alt="A portrait of a smiling young Thai woman, professional yet friendly appearance, wearing a soft pink linen shirt. Minimalist blurred garden background with soft sunlight, pastel color grading to match the app aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdCaoDL9J0bpVyxSNwD2vmDv28rFqujVm-u6RCbVQY_wWxpyCy-k2gMUqnSir_XLyDan1YvK_hJV8q8d3gbUSbQ8FtwZNvu1AsINxKyyJM5a9QHlVqXrRbSMe6SBn2JiPLo--UOckRYUCAtYFwEXMhmEubeDU0Z63d1zOEAEiZHHFVhuT7BVqJ1kkF0M1SMISQXD4gXZL_uNlhwjNjSBMNI7L1ZT0KWCpM-NDxXsnW4LbjgxCetWzFllCZSkq2HS40FaOihN5OetY">
+</div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-lg">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">รายการจองทั้งหมด</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">จัดการข้อมูลการจองห้องพักและสถานะการชำระเงินของลูกค้า</p>
+</div>
+<!-- Search & Filter Bar -->
+<div class="flex items-center gap-3 w-full md:w-auto">
+<div class="relative flex-grow md:w-80">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-white border-2 border-surface-container-highest rounded-xl focus:outline-none focus:border-primary-container font-body-md text-body-md transition-all" placeholder="ค้นหาชื่อลูกค้าหรือห้องพัก..." type="text">
+</div>
+<button class="flex items-center justify-center p-3 bg-white border-2 border-surface-container-highest rounded-xl text-primary hover:bg-surface-container-low transition-all active:scale-95">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Quick Stats Cards (Cute Minimalist) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter mb-xl">
+<div class="bg-primary-container/30 p-md rounded-xl cute-shadow flex items-center gap-4 border border-primary-container/20">
+<div class="bg-white p-3 rounded-full text-primary">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-primary-container/70">วันนี้</p>
+<p class="text-headline-md font-headline-md text-on-primary-container">12 รายการ</p>
+</div>
+</div>
+<div class="bg-secondary-container/30 p-md rounded-xl cute-shadow flex items-center gap-4 border border-secondary-container/20">
+<div class="bg-white p-3 rounded-full text-secondary">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-secondary-container/70">รอยืนยัน</p>
+<p class="text-headline-md font-headline-md text-on-secondary-container">5 รายการ</p>
+</div>
+</div>
+<div class="bg-tertiary-container/30 p-md rounded-xl cute-shadow flex items-center gap-4 border border-tertiary-container/20">
+<div class="bg-white p-3 rounded-full text-tertiary">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-tertiary-container/70">เช็คอินแล้ว</p>
+<p class="text-headline-md font-headline-md text-on-tertiary-container">28 รายการ</p>
+</div>
+</div>
+<div class="bg-surface-container-highest/30 p-md rounded-xl cute-shadow flex items-center gap-4 border border-surface-container-highest/20">
+<div class="bg-white p-3 rounded-full text-outline">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<div>
+<p class="text-label-sm font-label-sm text-on-surface-variant/70">ยอดรวมวันนี้</p>
+<p class="text-headline-md font-headline-md text-on-surface">฿42,500</p>
+</div>
+</div>
+</div>
+<!-- Bookings List/Table -->
+<div class="bg-white rounded-xl cute-shadow overflow-hidden border border-surface-container-high">
+<!-- Table Header (Desktop Only) -->
+<div class="hidden md:grid grid-cols-12 gap-4 px-lg py-4 bg-surface-container-low border-b border-surface-container-high text-label-md font-label-md text-outline">
+<div class="col-span-3">ชื่อลูกค้า</div>
+<div class="col-span-2">เวลา/วันที่</div>
+<div class="col-span-3">ประเภทห้องพัก</div>
+<div class="col-span-2 text-right">ราคา</div>
+<div class="col-span-2 text-center">สถานะการจ่าย</div>
+</div>
+<!-- Booking Cards Container -->
+<div class="divide-y divide-surface-container-high">
+<!-- Item 1 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-margin-mobile md:px-lg py-6 items-center hover:bg-surface-container-lowest transition-colors group">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Close up face of a serene traveler looking at the camera, warm lighting, minimalist aesthetic with a clean white background. High resolution and professional style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBomiC-APVPnBDdCq9Xgsb2HF_VrZ4qYSWs1DxN1ffyBd0-1_tbh_tg8IjDHpWkdBpcxGeU6ZTIifaWF8oRqJrLSXvUkduprJKVfO28If_TkFaoJ_kYQzBepngLv-8FDtjxCbQ6DDi5B-xreJwuAmSmw2bmARjUi3SXo-cEUxqdYw4KVCGyBj1yr6aH5q5XzQSQG54gdwXzURuOhSvYJMIA_mtodgZYB1Q4DhB3PY7_cTIq7FHufEUQ5fkGOb-UW5CqpO7QNscn2OM">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">คุณนรินทร์ พงษ์ศิริ</p>
+<p class="font-label-sm text-label-sm text-outline">#BK-10294</p>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface">15 ต.ค. 2566</p>
+<p class="font-label-sm text-label-sm text-outline">14:00 น.</p>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">king_bed</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Deluxe Garden View</span>
+</div>
+</div>
+<div class="col-span-2 text-left md:text-right">
+<p class="font-label-md text-label-md text-primary font-bold">฿3,500.00</p>
+</div>
+<div class="col-span-2 flex justify-start md:justify-center">
+<span class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">จ่ายแล้ว</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-margin-mobile md:px-lg py-6 items-center hover:bg-surface-container-lowest transition-colors group">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young modern man with a friendly smile, clean minimalist aesthetic, soft lighting on face, wearing a neutral tone sweater, bright high-key studio background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsdhIrUWwfFXMwj7J-rOX4-SsdPTHEFe6zH6Avb00NvXi7axsjYrbqVACa0qXtQY5Y9n5Uii-h4q5mV1RDsRGJJwWKsVWm17AyysOwoG-21rkt_rBzw8ycdVJ6Zk5cOHNMj-VrukcsaQCOxRT1hGzIIPNBHU0BzqTA5vVg8gG1KVst8OKWI11fdMul7l09OJ_R7zM7R3WN1DM3I-uj4oIe5jvLT73kVqD21gRNC2Wxo9hxOJ8S3JnGi2GHyuTu0D_ER1Gc4raXBKQ">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">คุณอาทิตย์ เจริญผล</p>
+<p class="font-label-sm text-label-sm text-outline">#BK-10295</p>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface">15 ต.ค. 2566</p>
+<p class="font-label-sm text-label-sm text-outline">15:30 น.</p>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">apartment</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Penthouse Suite</span>
+</div>
+</div>
+<div class="col-span-2 text-left md:text-right">
+<p class="font-label-md text-label-md text-primary font-bold">฿8,900.00</p>
+</div>
+<div class="col-span-2 flex justify-start md:justify-center">
+<span class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">ยังไม่จ่าย</span>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-margin-mobile md:px-lg py-6 items-center hover:bg-surface-container-lowest transition-colors group">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a sophisticated middle-aged woman, smiling gently, minimalist clean aesthetic, wearing a white silk blouse, soft bokeh background with plants, pastel tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB5QCgguiiNb84kvym70oIcejqFE_65sDN0SuBFDQo_AvrxOVi6N15IGIv6xqmUqrsglA4cJxKSasiQU3C2R6De4oA_wvewqEuKJfMevb2hc12YkgFaNST9kmux63N1CLXhguL8TJ5AZL9p5KyeqoecW0bEcSJqKQbprjoUdjfyq7k7H39W-a8MEI89LeBuP-t3SvKuCNNGJCBpKUb39GcjhSVyoZjyCtUxgCkRxAzH0Kx8dKEt0ELgJGTwuY6k-egPqa6TsF8P8e8">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">คุณวิมลวรรณ สุขุม</p>
+<p class="font-label-sm text-label-sm text-outline">#BK-10296</p>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface">16 ต.ค. 2566</p>
+<p class="font-label-sm text-label-sm text-outline">10:00 น.</p>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">pool</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Pool Access Villa</span>
+</div>
+</div>
+<div class="col-span-2 text-left md:text-right">
+<p class="font-label-md text-label-md text-primary font-bold">฿5,200.00</p>
+</div>
+<div class="col-span-2 flex justify-start md:justify-center">
+<span class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">จ่ายแล้ว</span>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-margin-mobile md:px-lg py-6 items-center hover:bg-surface-container-lowest transition-colors group">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Minimalist portrait of a cool creative professional, wearing round glasses and a mint colored shirt, soft warm light, clean workspace background, pastel minimalist color palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVeUjVLStQae5rOYqKjdXz8uqQdFrYNeKe5c9TNBukT0xKKwl-VlanErUadMOgxCLtq7HAAV_OI_VElrD8QG50W2CtfyS0eGDtquW8zl57UDOhtTeyMbWLAYvwrmRy7xUaaaunHS1YO5KX8H-CZMNewU0KHxLaZoAxIQfkJG2CykiiEbfxkSzz7SvIR_w5xUPbtRM23iAmNwvKRMnBMAem4BgGL2R9U_Uri8lZyvIKyA2FJ7BMCORdneEQdG2RfR3A1g8Y2sNK04U">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">คุณพงศธร ใจงาม</p>
+<p class="font-label-sm text-label-sm text-outline">#BK-10297</p>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface">16 ต.ค. 2566</p>
+<p class="font-label-sm text-label-sm text-outline">11:30 น.</p>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">meeting_room</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Superior Twin</span>
+</div>
+</div>
+<div class="col-span-2 text-left md:text-right">
+<p class="font-label-md text-label-md text-primary font-bold">฿2,800.00</p>
+</div>
+<div class="col-span-2 flex justify-start md:justify-center">
+<span class="px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">จ่ายแล้ว</span>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-4 px-margin-mobile md:px-lg py-6 items-center hover:bg-surface-container-lowest transition-colors group">
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of a young Thai couple, smiling softly, casual and stylish, minimalist background with soft focus on a modern architectural building. Muted pastel color palette, soft clean light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDs6ujfsL4kN6tnWaDFNV6T9brXEGnOjas8_CzzqcfVsy29hvcld9Y1UsG06T1Fw0bB5yfO2MJNt6cAtTyft0mMK79H5SaFeBqi_74ZuH8EqSA5KH4U7geCZdNTE6_hVofcPzbu5cKRUd_zJzT2yJg2tVm3xfumel2cglQI310oGuhq2dtMtxNAWjXdUqIv4vx404wVpwPf5JPi_nPsxmeHXjW6Wgg4YQ2mtwCgvC7UaYQzmLxBupEUPaOtCbExL9bgfl-Mcmaj01g">
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">คุณกมลฉัตร &amp; เพื่อน</p>
+<p class="font-label-sm text-label-sm text-outline">#BK-10298</p>
+</div>
+</div>
+<div class="col-span-2">
+<div class="flex flex-col">
+<p class="font-body-md text-body-md text-on-surface">17 ต.ค. 2566</p>
+<p class="font-label-sm text-label-sm text-outline">09:00 น.</p>
+</div>
+</div>
+<div class="col-span-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">villa</span>
+<span class="font-body-md text-body-md text-on-surface-variant">Executive Suite</span>
+</div>
+</div>
+<div class="col-span-2 text-left md:text-right">
+<p class="font-label-md text-label-md text-primary font-bold">฿6,500.00</p>
+</div>
+<div class="col-span-2 flex justify-start md:justify-center">
+<span class="px-4 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label-sm text-label-sm">ยังไม่จ่าย</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination -->
+<div class="mt-lg flex items-center justify-between">
+<p class="font-label-sm text-label-sm text-outline">แสดง 1 - 5 จากทั้งหมด 150 รายการ</p>
+<div class="flex items-center gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-surface-container-high hover:bg-surface-container-low transition-all active:scale-90 text-outline">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl bg-primary text-white font-label-md text-label-md shadow-sm">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-surface-container-high hover:bg-surface-container-low transition-all active:scale-90 text-on-surface">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-surface-container-high hover:bg-surface-container-low transition-all active:scale-90 text-on-surface">3</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-xl border border-surface-container-high hover:bg-surface-container-low transition-all active:scale-90 text-outline">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center h-20 px-4 pb-safe bg-surface dark:bg-surface-dim shadow-[0_-10px_30px_rgba(0,0,0,0.04)] rounded-t-xl transition-all">
+<button class="flex flex-col items-center justify-center text-on-secondary-container dark:text-secondary-fixed-dim px-6 py-1 hover:bg-secondary-container/20 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-sm text-[10px] mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-secondary-container dark:text-secondary-fixed-dim px-6 py-1 hover:bg-secondary-container/20 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined">domain</span>
+<span class="font-label-sm text-[10px] mt-1">Properties</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container dark:bg-on-primary-fixed-variant text-on-primary-container dark:text-primary-fixed rounded-full px-6 py-2 transition-all active:scale-90">
+<span class="material-symbols-outlined" style="font-variation-settings: &quot;FILL&quot; 1;">calendar_today</span>
+<span class="font-label-sm text-[10px] mt-1">Bookings</span>
+</button><button class="flex flex-col items-center justify-center text-on-secondary-container dark:text-secondary-fixed-dim px-6 py-1 hover:bg-secondary-container/20 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">mop</span><span class="font-label-sm text-[10px] mt-1">Cleaning</span></button><button class="flex flex-col items-center justify-center text-on-secondary-container dark:text-secondary-fixed-dim px-6 py-1 hover:bg-secondary-container/20 rounded-full transition-all active:scale-90"><span class="material-symbols-outlined">help</span><span class="font-label-sm text-[10px] mt-1">Support</span></button>
+
+</nav>
+<!-- Floating Action Button (Only relevant on main booking page) -->
+<button class="fixed right-6 bottom-24 md:bottom-12 bg-primary text-white w-14 h-14 rounded-2xl shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 group">
+<span class="material-symbols-outlined text-[28px]">add</span>
+<span class="absolute right-full mr-4 px-3 py-1.5 bg-on-surface text-white text-xs rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap">เพิ่มรายการจองใหม่</span>
+</button>
+<script>
+        // Micro-interactions and effects
+        document.addEventListener('DOMContentLoaded', () => {
+            // Smooth reveal for booking cards
+            const items = document.querySelectorAll('.grid.divide-y > div');
+            items.forEach((item, index) => {
+                item.style.opacity = '0';
+                item.style.transform = 'translateY(10px)';
+                setTimeout(() => {
+                    item.style.transition = 'all 0.4s ease-out';
+                    item.style.opacity = '1';
+                    item.style.transform = 'translateY(0)';
+                }, index * 50);
+            });
+
+            // Scroll header effect
+            window.addEventListener('scroll', () => {
+                const header = document.querySelector('header');
+                if (window.scrollY > 20) {
+                    header.classList.add('py-1');
+                    header.classList.add('shadow-md');
+                } else {
+                    header.classList.remove('py-1');
+                    header.classList.remove('shadow-md');
+                }
+            });
+        });
+    </script>
+
+
+
+
+</body></html>

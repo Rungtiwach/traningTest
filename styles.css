@@ -1,0 +1,210 @@
+/* styles.css - StaySerene Custom Animations, Styles and Transitions */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Mitr:wght@300;400;500;600&family=Noto+Sans+Thai:wght@300;400;500;600;700&display=swap');
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Mitr', 'Noto Sans Thai', sans-serif;
+    background-color: #fbf9f8;
+    color: #1b1c1c;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color 0.3s ease;
+}
+
+/* Scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #d3c3c5;
+    border-radius: 10px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #817476;
+}
+
+/* Material Symbols Adjustments */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    transition: font-variation-settings 0.2s ease, transform 0.2s ease;
+}
+
+.active-nav-pill .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Soft Cards & Shadows */
+.soft-card {
+    background-color: #ffffff;
+    border: 1px solid #efeded;
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 25px -5px rgba(120, 85, 94, 0.05), 0 8px 10px -6px rgba(120, 85, 94, 0.03);
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.soft-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 35px -5px rgba(120, 85, 94, 0.08), 0 10px 20px -8px rgba(120, 85, 94, 0.06);
+    border-color: #ffd1dc;
+}
+
+.cute-shadow {
+    box-shadow: 0 10px 30px rgba(120, 85, 94, 0.04);
+}
+
+/* Buttons with spring-like physics scale-down */
+.squishy-button, .btn-action {
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.squishy-button:active, .btn-action:active {
+    transform: scale(0.95);
+}
+
+/* Modal Backdrops & Animation */
+.modal-backdrop {
+    background-color: rgba(27, 28, 28, 0.2);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
+
+.modal-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    transform: translateY(20px) scale(0.97);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.modal-backdrop.show .modal-content {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+/* Toast Notification Styling */
+#toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 380px;
+    width: calc(100% - 48px);
+}
+
+.toast {
+    background: #ffffff;
+    color: #1b1c1c;
+    padding: 16px 20px;
+    border-radius: 1rem;
+    box-shadow: 0 15px 35px rgba(120, 85, 94, 0.1);
+    border-left: 4px solid #78555e;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transform: translateX(120%);
+    opacity: 0;
+    animation: slideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.toast.toast-success {
+    border-left-color: #516161;
+}
+
+.toast.toast-error {
+    border-left-color: #ba1a1a;
+}
+
+.toast.toast-warning {
+    border-left-color: #625f50;
+}
+
+@keyframes slideIn {
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.toast.fade-out {
+    animation: fadeOut 0.3s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-20px); }
+}
+
+/* Page Mount Animations */
+.page-fade-in {
+    animation: pageEnter 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageEnter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Image Hero Animations */
+@keyframes slideHero {
+    0%, 28% { transform: translateX(0); }
+    33%, 61% { transform: translateX(-33.33%); }
+    66%, 95% { transform: translateX(-66.66%); }
+    100% { transform: translateX(0); }
+}
+
+.hero-slider {
+    animation: slideHero 15s infinite;
+}
+
+/* Status Badges */
+.badge-status {
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.badge-occupied {
+    background-color: #ffd9e2;
+    color: #5e3e47;
+}
+
+.badge-available {
+    background-color: #d4e6e5;
+    color: #3a4a49;
+}
+
+.badge-cleaning {
+    background-color: #e8e2d0;
+    color: #4a4739;
+}
+
+.badge-needs-cleaning {
+    background-color: #ffdad6;
+    color: #93000a;
+}
+
+.badge-maintenance {
+    background-color: #efeded;
+    color: #4f4446;
+    border: 1px solid #d3c3c5;
+}

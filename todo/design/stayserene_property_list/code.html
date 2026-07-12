@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="th" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>StaySerene - รายการบ้านพัก</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#1e1c11",
+                        "on-background": "#1b1c1c",
+                        "on-secondary-container": "#576867",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#eae8e7",
+                        "primary-fixed-dim": "#e7bbc6",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#ffd1dc",
+                        "outline-variant": "#d3c3c5",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f5f3f3",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#e8e2d0",
+                        "tertiary-container": "#e2ddcb",
+                        "secondary": "#516161",
+                        "outline": "#817476",
+                        "surface-container-highest": "#e4e2e2",
+                        "on-tertiary-container": "#646152",
+                        "tertiary": "#625f50",
+                        "surface-tint": "#78555e",
+                        "on-tertiary": "#ffffff",
+                        "primary": "#78555e",
+                        "tertiary-fixed-dim": "#ccc6b5",
+                        "secondary-fixed": "#d4e6e5",
+                        "on-surface-variant": "#4f4446",
+                        "surface-container": "#efeded",
+                        "secondary-container": "#d4e6e5",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed-variant": "#5e3e47",
+                        "secondary-fixed-dim": "#b8cac9",
+                        "on-secondary-fixed": "#0e1e1e",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e4e2e2",
+                        "inverse-primary": "#e7bbc6",
+                        "surface": "#fbf9f8",
+                        "surface-bright": "#fbf9f8",
+                        "primary-fixed": "#ffd9e2",
+                        "on-primary-container": "#7a5761",
+                        "error-container": "#ffdad6",
+                        "surface-dim": "#dbd9d9",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-secondary-fixed-variant": "#3a4a49",
+                        "inverse-surface": "#303030",
+                        "on-surface": "#1b1c1c",
+                        "background": "#fbf9f8",
+                        "on-tertiary-fixed-variant": "#4a4739",
+                        "on-primary-fixed": "#2d141c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "48px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "margin-desktop": "64px",
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-md": ["14px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #fbf9f8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background" data-mode="connect">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-surface shadow-[0_20px_40px_rgba(0,0,0,0.04)] flex justify-between items-center h-16 px-margin-mobile md:px-margin-desktop">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img class="w-full h-full object-cover" data-alt="A portrait of a smiling woman with clear skin and a warm expression, photographed in soft, natural morning light that emphasizes a minimalist and clean aesthetic. The background is a soft, out-of-focus beige wall, aligning with the brand's pastel and calm visual identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCarl9VO3jB1lEAeYRIv83Q-AGQsthNn_hRx9PPah1EBNZx_GJqNso5YI0GIbOn0syALo7lPRDA7ugfwQO-c7NqAbxWYHvh3EqmwiCvSPlt72f-GcSmA50l8Cw8S0akQ-CRV7SLkh2_rU1ThHhmUhUcsXjErkOObGOkK_qdfXr1AUw70VeTwbhh-LNcdFm06LGvqq0Rx0g42ekP3FKrdiojAXXARPIU0nLp21VaGDC5lFj8FlxTFoGA4FdfT44VE0kdoU0fR8ZgKpE">
+</div>
+<h1 class="text-headline-md font-headline-md text-primary">Nestly</h1>
+</div>
+<div class="hidden md:flex gap-lg items-center">
+<nav class="flex gap-md">
+
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity flex items-center gap-xs" href="#">
+  <span class="material-symbols-outlined text-[20px]">dashboard</span>
+  <span class="">แดชบอร์ด</span>
+</a><a class="font-label-md text-label-md text-primary border-b-2 border-primary pb-1" href="#">Properties</a><a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Bookings</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:opacity-80 transition-opacity" href="#">Cleaning</a>
+
+</nav>
+</div>
+<button class="flex items-center justify-center p-2 text-primary hover:opacity-80 transition-opacity active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="pt-24 pb-32 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+<!-- Header Section -->
+<section class="mb-lg">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background mb-base">รายการบ้านพัก</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">ค้นหาที่พักที่เงียบสงบและลงตัวสำหรับคุณ</p>
+</section>
+<!-- Search & Filters -->
+<section class="mb-lg space-y-md">
+<div class="relative w-full max-w-2xl">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-surface-container-highest focus:border-primary-container focus:ring-0 transition-all outline-none bg-surface-container-lowest font-body-md" placeholder="ค้นหาที่พัก..." type="text">
+</div>
+<!-- Categories -->
+<div class="flex gap-sm overflow-x-auto hide-scrollbar pb-2">
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-primary text-on-primary font-label-md transition-all active:scale-95 shadow-sm">ทั้งหมด</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md hover:bg-secondary-container/80 transition-all active:scale-95">วิลล่า</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md hover:bg-secondary-container/80 transition-all active:scale-95">อพาร์ตเมนต์</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md hover:bg-secondary-container/80 transition-all active:scale-95">สตูดิโอ</button>
+<button class="whitespace-nowrap px-6 py-2.5 rounded-full bg-secondary-container text-on-secondary-container font-label-md hover:bg-secondary-container/80 transition-all active:scale-95">บ้านไม้</button>
+</div>
+</section>
+<!-- Property Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+<!-- Property Card 1 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:shadow-lg transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A modern architectural masterpiece featuring clean white geometric volumes and warm wood paneling accents at sunset. The house is surrounded by a lush green lawn with ornamental grasses, and large glass windows reveal a warm, inviting interior. The soft pink and orange sky creates a serene and high-end residential atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_8NBM4WTqcx6osBaM9HNlnVBQNvTyQDYfl1wXB3-GhO24mxIU8M4r1ze0O83twokRKreUwh-rIDVHcq7xyX1IR3fSdGhy6ulMVXfMYIKRyi2GgsjVBioygpuexQ5jPXKuaqpaUU5lgsu_jw1lLf9pnoq2sy0JNmeukOOluZzhXOK9gO0EY55Ny7c3inSyHZWThdffWGpm8Xl9s2nbj_LuO59tow-EeiE0PQ8iQ_3QqV1_kgaK-XAg9wEpxw6IoUw3YWYqK9UDCRs">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label-md text-primary">★ 4.9</span>
+</div>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Serene Villa</h3>
+<p class="font-label-md text-on-surface-variant">เขาใหญ่, นครราชสีมา</p>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-110 transition-transform">favorite</span>
+</div>
+<div class="flex gap-md border-y border-surface-container py-sm">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">bed</span>
+<span class="font-label-sm text-label-sm">3 ห้องนอน</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">bathtub</span>
+<span class="font-label-sm text-label-sm">2 ห้องน้ำ</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">square_foot</span>
+<span class="font-label-sm text-label-sm">180 ตร.ม.</span>
+</div>
+</div>
+<div class="flex justify-between items-center mt-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ราคาต่อคืน</span>
+<span class="font-headline-md text-headline-md text-primary">฿4,500 <span class="text-label-md font-label-md text-on-surface-variant">/ คืน</span></span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md active:scale-95 transition-transform hover:opacity-90">จองเลย</button>
+</div>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:shadow-lg transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist and cozy bedroom interior with light wood furniture, soft linen bedding in muted pastel pink and sage green, and natural light streaming through large windows. The aesthetic is extremely calm and tidy, with organic textures like a sheepskin chair and woven pendant lamps, emphasizing a stress-free workspace and living environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT2Oo2XtPaHqMTJDKN28eo0PHQhl4ubLf2rziO6iKboVxKLTaE9BG77Yxuzq7HHFtMnGOxGHqmDPQHzPoB4DkstK-x3QSTbfYCxtDBcuTRQDH2cmWvpm6mi_FX_O7p763u9yvMF9uE28dkaMDUIyzpGGcfnHZo7FKf84OsdhqKNjXd-2ggps_uf-x-_4L932dl3zsHP83ILAyjBCAxBeMtlTRIMTKEPxsryL0kMRm__qUL8WfthLbYmpip3KbFiQKuEb4ospyPxWY">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label-md text-primary">★ 4.8</span>
+</div>
+<div class="absolute top-4 left-4 bg-secondary-container/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label-md text-on-secondary-container">ยอดนิยม</span>
+</div>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Pastel Loft</h3>
+<p class="font-label-md text-on-surface-variant">ทองหล่อ, กรุงเทพฯ</p>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-110 transition-transform">favorite</span>
+</div>
+<div class="flex gap-md border-y border-surface-container py-sm">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">bed</span>
+<span class="font-label-sm text-label-sm">1 ห้องนอน</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">bathtub</span>
+<span class="font-label-sm text-label-sm">1 ห้องน้ำ</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">square_foot</span>
+<span class="font-label-sm text-label-sm">55 ตร.ม.</span>
+</div>
+</div>
+<div class="flex justify-between items-center mt-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ราคาต่อคืน</span>
+<span class="font-headline-md text-headline-md text-primary">฿2,200 <span class="text-label-md font-label-md text-on-surface-variant">/ คืน</span></span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md active:scale-95 transition-transform hover:opacity-90">จองเลย</button>
+</div>
+</div>
+</div>
+<!-- Property Card 3 -->
+<div class="group flex flex-col bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:shadow-lg transition-all duration-300">
+<div class="relative h-64 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A spacious and light-filled lobby or lounge area with organic-shaped sofas in dusty rose and sage green. The room features high arched windows with sheer linen curtains, light-colored terrazzo flooring, and sculptural light fixtures. The overall vibe is sophisticated yet approachable, characterized by high levels of whitespace and a soft minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGvMffMpPvM_4ffCoj3UmJrplbYBtrl4RAdSvEpdt-JScFM21KET4lJ_EgTalj9lk9rpWe-mzDDd8a-6uGvpUkhlDRJghwkaEIqWX2nQVgzWXgAv8dGuzn3ItpnwKuSMmOBomzYvXkVw9GnxHEdlnVUKgRCNDxGsob2Ni8FJOx6LWUaX9FwElbg40EIRzAh0WfHwYBmOdvqIgyyOGjfgl4rRYmAW1BCarmlvc35zd1IT9UgYBOA5By7r10rxIKmXSoCiHP_EVfKsI">
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm">
+<span class="font-label-md text-primary">★ 5.0</span>
+</div>
+</div>
+<div class="p-md flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Minimalist Retreat</h3>
+<p class="font-label-md text-on-surface-variant">นิมมานฯ, เชียงใหม่</p>
+</div>
+<span class="material-symbols-outlined text-primary cursor-pointer active:scale-110 transition-transform">favorite</span>
+</div>
+<div class="flex gap-md border-y border-surface-container py-sm">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">bed</span>
+<span class="font-label-sm text-label-sm">2 ห้องนอน</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">bathtub</span>
+<span class="font-label-sm text-label-sm">2 ห้องน้ำ</span>
+</div>
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">square_foot</span>
+<span class="font-label-sm text-label-sm">120 ตร.ม.</span>
+</div>
+</div>
+<div class="flex justify-between items-center mt-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">ราคาต่อคืน</span>
+<span class="font-headline-md text-headline-md text-primary">฿3,800 <span class="text-label-md font-label-md text-on-surface-variant">/ คืน</span></span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-6 py-2 rounded-full font-label-md active:scale-95 transition-transform hover:opacity-90">จองเลย</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Bar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-surface dark:bg-surface-container-low shadow-[0_-10px_30px_rgba(0,0,0,0.04)] flex justify-around items-center h-20 px-4 pb-safe rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-secondary px-6 py-2 hover:bg-secondary-container/50 rounded-full transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-6 py-2 active:scale-90 transition-transform duration-200">
+<span class="material-symbols-outlined">home_work</span>
+<span class="font-label-sm text-label-sm">Properties</span>
+</button><button class="flex flex-col items-center justify-center text-secondary px-6 py-2 hover:bg-secondary-container/50 rounded-full transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-sm text-label-sm">Bookings</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary px-6 py-2 hover:bg-secondary-container/50 rounded-full transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">mop</span>
+<span class="font-label-sm text-label-sm">Cleaning</span>
+</button>
+<button class="flex flex-col items-center justify-center text-secondary px-6 py-2 hover:bg-secondary-container/50 rounded-full transition-colors active:scale-90 duration-200">
+<span class="material-symbols-outlined">build</span>
+<span class="font-label-sm text-label-sm">Support</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions for category selection
+        const filterButtons = document.querySelectorAll('.hide-scrollbar button');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => {
+                    b.classList.remove('bg-primary', 'text-on-primary');
+                    b.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                });
+                btn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+                btn.classList.add('bg-primary', 'text-on-primary');
+            });
+        });
+
+        // Toggle heart icon
+        const heartIcons = document.querySelectorAll('.material-symbols-outlined');
+        heartIcons.forEach(icon => {
+            if (icon.textContent === 'favorite') {
+                icon.addEventListener('click', function() {
+                    const isFilled = this.style.fontVariationSettings.includes("'FILL' 1");
+                    this.style.fontVariationSettings = isFilled ? "'FILL' 0" : "'FILL' 1";
+                });
+            }
+        });
+    </script>
+
+
+
+
+
+
+
+
+</body></html>

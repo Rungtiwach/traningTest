@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html class="light" lang="th">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>StaySerene Dashboard - Luminous Management</title>
+    <!-- Tailwind CDN with Plugins -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "outline-variant": "#d3c3c5",
+                        "on-tertiary-fixed-variant": "#4a4739",
+                        "surface-container": "#efeded",
+                        "surface-container-low": "#f5f3f3",
+                        "primary-fixed-dim": "#e7bbc6",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#1b1c1c",
+                        "tertiary-container": "#e2ddcb",
+                        "inverse-primary": "#e7bbc6",
+                        "primary-fixed": "#ffd9e2",
+                        "outline": "#817476",
+                        "on-surface-variant": "#4f4446",
+                        "surface-tint": "#78555e",
+                        "primary": "#78555e",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#646152",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-variant": "#e4e2e2",
+                        "tertiary-fixed-dim": "#ccc6b5",
+                        "on-error-container": "#93000a",
+                        "secondary": "#516161",
+                        "on-secondary-fixed": "#0e1e1e",
+                        "secondary-fixed": "#d4e6e5",
+                        "secondary-fixed-dim": "#b8cac9",
+                        "surface-dim": "#dbd9d9",
+                        "on-primary-fixed-variant": "#5e3e47",
+                        "on-background": "#1b1c1c",
+                        "surface-container-highest": "#e4e2e2",
+                        "background": "#fbf9f8",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#7a5761",
+                        "inverse-surface": "#303030",
+                        "surface": "#fbf9f8",
+                        "error": "#ba1a1a",
+                        "primary-container": "#ffd1dc",
+                        "on-tertiary-fixed": "#1e1c11",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#2d141c",
+                        "surface-container-high": "#eae8e7",
+                        "tertiary-fixed": "#e8e2d0",
+                        "on-secondary-container": "#576867",
+                        "secondary-container": "#d4e6e5",
+                        "surface-bright": "#fbf9f8",
+                        "on-secondary-fixed-variant": "#3a4a49",
+                        "tertiary": "#625f50"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "80px",
+                        "gutter": "24px",
+                        "lg": "48px",
+                        "md": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "sm": "12px",
+                        "base": "8px",
+                        "margin-desktop": "64px"
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface min-h-screen">
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- Persistent Header -->
+    <header class="bg-surface/90 backdrop-blur-md w-full top-0 sticky z-40 transition-colors border-b border-surface-container">
+        <div class="flex items-center justify-between px-margin-mobile md:px-margin-desktop h-16 w-full max-w-[1280px] mx-auto">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">spa</span>
+                <h1 class="font-semibold text-xl md:text-2xl text-primary tracking-tight cursor-pointer" onclick="navigateTo('dashboard')">StaySerene</h1>
+            </div>
+
+            <!-- Desktop Navigation Tabs -->
+            <nav class="hidden md:flex items-center gap-6">
+                <a id="nav-dashboard" class="flex items-center gap-1.5 font-medium text-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-2 rounded-lg cursor-pointer" onclick="navigateTo('dashboard')">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span>แดชบอร์ด</span>
+                </a>
+                <a id="nav-properties" class="flex items-center gap-1.5 font-medium text-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-2 rounded-lg cursor-pointer" onclick="navigateTo('properties')">
+                    <span class="material-symbols-outlined text-[20px]">home_work</span>
+                    <span>บ้านพัก</span>
+                </a>
+                <a id="nav-bookings" class="flex items-center gap-1.5 font-medium text-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-2 rounded-lg cursor-pointer" onclick="navigateTo('bookings')">
+                    <span class="material-symbols-outlined text-[20px]">calendar_today</span>
+                    <span>การจอง</span>
+                </a>
+                <a id="nav-checkins" class="flex items-center gap-1.5 font-medium text-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-2 rounded-lg cursor-pointer" onclick="navigateTo('checkins')">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                    <span>กำลังเข้าพัก</span>
+                </a>
+                <a id="nav-cleaning" class="flex items-center gap-1.5 font-medium text-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-2 rounded-lg cursor-pointer" onclick="navigateTo('cleaning')">
+                    <span class="material-symbols-outlined text-[20px]">mop</span>
+                    <span>ทำความสะอาด</span>
+                </a>
+                <a id="nav-maintenance" class="flex items-center gap-1.5 font-medium text-sm text-on-surface-variant hover:text-primary transition-colors px-3 py-2 rounded-lg cursor-pointer" onclick="navigateTo('maintenance')">
+                    <span class="material-symbols-outlined text-[20px]">build</span>
+                    <span>ซ่อมแซม</span>
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container flex-shrink-0">
+                    <img alt="Property Manager Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmhDMotVKuBrX2jNhUeFIZYGZ7LUYiWlGedE_1FvW38-gNmzcpXiflI9yq-yJzl_9N8Tf_Lj5Lec3NZLLxYpdJ4fDcTzqqA2b6dkmwpgqKkL-gZTiwYSXaxCY4QDJyU3enJaw0qIhNSwlH2ZJVWcd-rBK5grlhLSc0B33gg-sok7ESY7u2sGNdIj5p3QapGcK6xV3lYQNQ5AjHp9U_NaTou1spvs4w1ZPOVEoo5lvBn_pNvO4cITVhTNcIJBcojMiMrg71EDPjhsg"/>
+                </div>
+                <button class="text-primary hover:opacity-80 transition-opacity active:scale-95 duration-150 p-2 relative" onclick="showToast('ระบบแจ้งเตือนจำลองทำงานปกติ ✨', 'success')">
+                    <span class="material-symbols-outlined">notifications</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Dynamic Content Container -->
+    <main id="main-content" class="max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-6 pb-28 md:pb-12">
+        <!-- Dynmically loaded templates -->
+    </main>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-40 flex justify-around items-center h-20 px-4 pb-safe bg-surface border-t border-surface-container shadow-[0_-8px_30px_rgba(120,85,94,0.06)] rounded-t-2xl">
+        <button id="mob-dashboard" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/20 rounded-xl transition-all active:scale-90" onclick="navigateTo('dashboard')">
+            <span class="material-symbols-outlined text-[24px]">dashboard</span>
+            <span class="text-[10px] font-semibold mt-0.5">แดชบอร์ด</span>
+        </button>
+        <button id="mob-properties" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/20 rounded-xl transition-all active:scale-90" onclick="navigateTo('properties')">
+            <span class="material-symbols-outlined text-[24px]">home_work</span>
+            <span class="text-[10px] font-semibold mt-0.5">บ้านพัก</span>
+        </button>
+        <button id="mob-bookings" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/20 rounded-xl transition-all active:scale-90" onclick="navigateTo('bookings')">
+            <span class="material-symbols-outlined text-[24px]">calendar_today</span>
+            <span class="text-[10px] font-semibold mt-0.5">การจอง</span>
+        </button>
+        <button id="mob-checkins" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/20 rounded-xl transition-all active:scale-90" onclick="navigateTo('checkins')">
+            <span class="material-symbols-outlined text-[24px]">group</span>
+            <span class="text-[10px] font-semibold mt-0.5">เข้าพัก</span>
+        </button>
+        <button id="mob-cleaning" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/20 rounded-xl transition-all active:scale-90" onclick="navigateTo('cleaning')">
+            <span class="material-symbols-outlined text-[24px]">mop</span>
+            <span class="text-[10px] font-semibold mt-0.5">ความสะอาด</span>
+        </button>
+        <button id="mob-maintenance" class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 hover:bg-primary-container/20 rounded-xl transition-all active:scale-90" onclick="navigateTo('maintenance')">
+            <span class="material-symbols-outlined text-[24px]">build</span>
+            <span class="text-[10px] font-semibold mt-0.5">ซ่อมบำรุง</span>
+        </button>
+    </nav>
+
+
+    <!-- MODAL: ADD BOOKING -->
+    <div id="modal-add-booking" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 bg-primary-container border-b border-primary/10 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">add_circle</span>
+                    <h3 class="text-lg font-bold text-on-primary-container font-headline-md">สร้างการจองใหม่</h3>
+                </div>
+                <button class="w-8 h-8 rounded-full hover:bg-primary/10 flex items-center justify-center text-primary transition-colors" onclick="closeModal('add-booking')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-add-booking" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto custom-scrollbar">
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="bk-customer-name">ชื่อลูกค้า</label>
+                    <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="bk-customer-name" placeholder="คุณสมชาย ใจดี" required type="text"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="bk-property-select">เลือกบ้านพัก / ห้องพัก</label>
+                    <select class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm bg-white transition-all" id="bk-property-select" required>
+                        <!-- Injected via JS -->
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="bk-checkin-date">วันที่เช็คอิน</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="bk-checkin-date" required type="date"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="bk-checkout-date">วันที่เช็คเอาท์</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="bk-checkout-date" required type="date"/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="bk-checkin-time">เวลาเช็คอินโดยประมาณ</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="bk-checkin-time" placeholder="14:00 น." value="14:00 น." required type="text"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="bk-payment-status">สถานะการชำระเงิน</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm bg-white transition-all" id="bk-payment-status">
+                            <option value="จ่ายแล้ว">จ่ายแล้ว</option>
+                            <option value="ยังไม่จ่าย">ยังไม่จ่าย</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="bk-status">สถานะการจอง</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm bg-white transition-all" id="bk-status">
+                            <option value="Confirmed">ยืนยันแล้ว (Confirmed)</option>
+                            <option value="In House">กำลังเข้าพัก (In House)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="bk-price-night">ราคาต่อคืน (คำนวณอัตโนมัติ)</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant bg-surface-container text-sm outline-none cursor-not-allowed" id="bk-price-night" readonly type="text" value="฿0.00"/>
+                    </div>
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button class="flex-1 py-3 bg-surface-container text-on-surface font-semibold rounded-xl transition-all hover:bg-surface-container-high squishy-button" onclick="closeModal('add-booking')" type="button">ยกเลิก</button>
+                    <button class="flex-1 py-3 bg-primary text-white font-semibold rounded-xl transition-all hover:opacity-90 squishy-button shadow-md shadow-primary/10" type="submit">บันทึกการจอง</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- MODAL: ADD PROPERTY -->
+    <div id="modal-add-property" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 bg-primary-container border-b border-primary/10 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">add_home</span>
+                    <h3 class="text-lg font-bold text-on-primary-container font-headline-md">เพิ่มบ้านพักใหม่</h3>
+                </div>
+                <button class="w-8 h-8 rounded-full hover:bg-primary/10 flex items-center justify-center text-primary transition-colors" onclick="closeModal('add-property')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-add-property" class="p-6 space-y-4">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1 col-span-2">
+                        <label class="text-xs font-semibold text-outline" for="prop-name-input">ชื่อบ้านพัก</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-name-input" placeholder="เช่น Cozy Forest Cabin" required type="text"/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="prop-room-num">หมายเลขห้อง / รหัส</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-room-num" placeholder="เช่น D-101" required type="text"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="prop-type-input">ประเภทที่พัก</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-type-input" placeholder="เช่น วิลล่า, เพนท์เฮ้าส์" required type="text"/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="prop-location">ทำเล / ที่ตั้ง</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-location" placeholder="เช่น ปาย, แม่ฮ่องสอน" required type="text"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="prop-price">ราคาต่อคืน (บาท)</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-price" placeholder="3200" required type="number" min="1"/>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="prop-beds">จำนวนเตียง</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-beds" value="2" required type="number" min="1"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="prop-baths">จำนวนห้องน้ำ</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-baths" value="1" required type="number" min="1"/>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="prop-area">พื้นที่ (ตร.ม.)</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-area" value="65" required type="number" min="1"/>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="prop-category">หมวดหมู่</label>
+                    <select class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm bg-white transition-all" id="prop-category">
+                        <option value="วิลล่า">วิลล่า</option>
+                        <option value="อพาร์ตเมนต์">อพาร์ตเมนต์</option>
+                        <option value="สตูดิโอ">สตูดิโอ</option>
+                        <option value="บ้านไม้">บ้านไม้</option>
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="prop-image">URL รูปภาพ (ปล่อยว่างเพื่อใช้ภาพสุ่ม)</label>
+                    <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="prop-image" placeholder="https://..." type="text"/>
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button class="flex-1 py-3 bg-surface-container text-on-surface font-semibold rounded-xl transition-all hover:bg-surface-container-high squishy-button" onclick="closeModal('add-property')" type="button">ยกเลิก</button>
+                    <button class="flex-1 py-3 bg-primary text-white font-semibold rounded-xl transition-all hover:opacity-90 squishy-button shadow-md shadow-primary/10" type="submit">บันทึกบ้านพัก</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- MODAL: ADD CLEANING TASK -->
+    <div id="modal-add-cleaning" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 bg-primary-container border-b border-primary/10 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">cleaning_services</span>
+                    <h3 class="text-lg font-bold text-on-primary-container font-headline-md">เพิ่มงานทำความสะอาด</h3>
+                </div>
+                <button class="w-8 h-8 rounded-full hover:bg-primary/10 flex items-center justify-center text-primary transition-colors" onclick="closeModal('add-cleaning')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-add-cleaning" class="p-6 space-y-4">
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="clean-property-select">เลือกห้องพัก / อาคาร</label>
+                    <select class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm bg-white transition-all" id="clean-property-select" required>
+                        <!-- Injected via JS -->
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="clean-staff">พนักงานผู้รับผิดชอบ / แขกผู้เข้าพักล่าสุด</label>
+                    <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="clean-staff" placeholder="เช่น คุณวิภา ใจดี" required type="text"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="clean-notes">หมายเหตุ / รายละเอียดความสะอาด</label>
+                    <textarea class="w-full p-4 bg-white border border-outline-variant rounded-xl focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="clean-notes" placeholder="ระบุจุดที่ต้องใส่ใจเป็นพิเศษ เช่น ขัดระเบียง เปลี่ยนพรม..." rows="3"></textarea>
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button class="flex-1 py-3 bg-surface-container text-on-surface font-semibold rounded-xl transition-all hover:bg-surface-container-high squishy-button" onclick="closeModal('add-cleaning')" type="button">ยกเลิก</button>
+                    <button class="flex-1 py-3 bg-primary text-white font-semibold rounded-xl transition-all hover:opacity-90 squishy-button shadow-md shadow-primary/10" type="submit">บันทึกรายการ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: ADD MAINTENANCE -->
+    <div id="modal-add-maintenance" class="modal-backdrop fixed inset-0 flex items-center justify-center p-4">
+        <div class="modal-content bg-white w-full max-w-lg rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="px-6 py-4 bg-primary-container border-b border-primary/10 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">build</span>
+                    <h3 class="text-lg font-bold text-on-primary-container font-headline-md">บันทึกแจ้งซ่อมใหม่</h3>
+                </div>
+                <button class="w-8 h-8 rounded-full hover:bg-primary/10 flex items-center justify-center text-primary transition-colors" onclick="closeModal('add-maintenance')">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="form-add-maintenance" class="p-6 space-y-4">
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="maint-property-select">เลือกห้องพัก / อาคาร</label>
+                    <select class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm bg-white transition-all" id="maint-property-select" required>
+                        <!-- Injected via JS -->
+                    </select>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="maint-issue">หัวข้อการซ่อม / อาการชำรุดเสีย</label>
+                    <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="maint-issue" placeholder="เช่น แอร์ไม่เย็น น้ำรั่วซึม กลอนประตูพัง" required type="text"/>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="maint-priority">ระดับความสำคัญ</label>
+                        <select class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm bg-white transition-all" id="maint-priority">
+                            <option value="ทั่วไป">ทั่วไป (Normal)</option>
+                            <option value="ปานกลาง">ปานกลาง (Medium)</option>
+                            <option value="ด่วนมาก">ด่วนมาก (High/Critical)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="text-xs font-semibold text-outline" for="maint-date">วันที่แจ้งซ่อม</label>
+                        <input class="w-full px-4 py-3 rounded-xl border border-outline-variant focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="maint-date" required type="date"/>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <label class="text-xs font-semibold text-outline" for="maint-notes">หมายเหตุเพิ่มเติม / รายละเอียดงานซ่อม</label>
+                    <textarea class="w-full p-4 bg-white border border-outline-variant rounded-xl focus:border-primary focus:ring-0 outline-none text-sm transition-all" id="maint-notes" placeholder="ระบุผู้รับผิดชอบหลัก หรือเวลาที่นัดช่าง..." rows="3"></textarea>
+                </div>
+                <div class="pt-4 flex gap-3">
+                    <button class="flex-1 py-3 bg-surface-container text-on-surface font-semibold rounded-xl transition-all hover:bg-surface-container-high squishy-button" onclick="closeModal('add-maintenance')" type="button">ยกเลิก</button>
+                    <button class="flex-1 py-3 bg-primary text-white font-semibold rounded-xl transition-all hover:opacity-90 squishy-button shadow-md shadow-primary/10" type="submit">บันทึกแจ้งซ่อม</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
